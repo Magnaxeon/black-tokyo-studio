@@ -3,19 +3,13 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Calendar, Star, Instagram, MessageCircle, MapPin, Scissors, Sparkles, Heart } from "lucide-react"
+import { Calendar, Star, Instagram, MessageCircle, MapPin, Scissors, Heart } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { BookingModal } from "@/components/booking-modal"
 import { AdminPanel } from "@/components/admin-panel"
 import { CherryBlossoms } from "@/components/cherry-blossoms"
-
-const services = [
-  { name: "Corte y Peinado", price: "$45.000", duration: "60 min", icon: Scissors },
-  { name: "Coloración", price: "$85.000", duration: "120 min", icon: Sparkles },
-  { name: "Tratamiento Capilar", price: "$35.000", duration: "45 min", icon: Heart },
-  { name: "Peinado Especial", price: "$55.000", duration: "90 min", icon: Star },
-]
+import { services } from "@/lib/services"
 
 const instagramPosts = [
   { id: 1, image: "/placeholder.svg?height=300&width=300", likes: 245 },
