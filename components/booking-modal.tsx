@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -44,7 +44,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
     setStep(1)
   }
 
-  const selectedServiceData = services.find((s) => s.id === selectedService)
+  const selectedServiceData = useMemo(() => services.find((s) => s.id === selectedService), [selectedService])
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
