@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useReducer } from "react"
+import { bookingReducer, initialState } from "./booking-modal.logic"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -26,22 +27,14 @@ const services = [
 const availableHours = ["09:00", "10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00", "18:00"]
 
 export function BookingModal({ isOpen, onClose }: BookingModalProps) {
-  const [step, setStep] = useState(1)
-  const [selectedDate, setSelectedDate] = useState<Date>()
-  const [selectedTime, setSelectedTime] = useState("")
-  const [selectedService, setSelectedService] = useState("")
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    notes: "",
-  })
+  const [state, dispatch] = useReducer(bookingReducer, initialState)
+  const { step, selectedDate, selectedTime, selectedService, formData } = state
 
   const handleSubmit = () => {
     // Aquí integrarías con Google Calendar API
     alert("¡Reserva confirmada! Te enviaremos un email de confirmación.")
     onClose()
-    setStep(1)
+    dispatch({ type: "RESET" })
   }
 
   const selectedServiceData = services.find((s) => s.id === selectedService)
@@ -84,7 +77,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                     className={`cursor-pointer transition-colors ${
                       selectedService === service.id ? "border-pink-500 bg-pink-50" : "hover:bg-gray-50"
                     }`}
-                    onClick={() => setSelectedService(service.id)}
+                    onClick={() => dispatch({ type: "SELECT_SERVICE", payload: service.id })}
                   >
                     <CardHeader className="pb-2">
                       <div className="flex justify-between items-start">
@@ -102,7 +95,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 ))}
               </div>
               <Button
-                onClick={() => setStep(2)}
+                onClick={() => dispatch({ type: "SET_STEP", payload: 2 })}
                 disabled={!selectedService}
                 className="w-full bg-pink-500 hover:bg-pink-600"
               >
@@ -121,7 +114,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <Calendar
                     mode="single"
                     selected={selectedDate}
-                    onSelect={setSelectedDate}
+                    onSelect={(date) => dispatch({ type: "SELECT_DATE", payload: date })}
                     disabled={(date) => date < new Date() || date.getDay() === 0}
                     className="rounded-md border"
                   />
@@ -134,7 +127,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                         key={hour}
                         variant={selectedTime === hour ? "default" : "outline"}
                         size="sm"
-                        onClick={() => setSelectedTime(hour)}
+                        onClick={() => dispatch({ type: "SELECT_TIME", payload: hour })}
                         className={selectedTime === hour ? "bg-pink-500 hover:bg-pink-600" : ""}
                       >
                         {hour}
@@ -144,11 +137,11 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 </div>
               </div>
               <div className="flex space-x-2">
-                <Button variant="outline" onClick={() => setStep(1)}>
+                <Button variant="outline" onClick={() => dispatch({ type: "SET_STEP", payload: 1 })}>
                   Atrás
                 </Button>
                 <Button
-                  onClick={() => setStep(3)}
+                  onClick={() => dispatch({ type: "SET_STEP", payload: 3 })}
                   disabled={!selectedDate || !selectedTime}
                   className="flex-1 bg-pink-500 hover:bg-pink-600"
                 >
@@ -198,7 +191,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <Input
                     id="name"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) => dispatch({ type: "UPDATE_FORM_DATA", payload: { name: e.target.value } })}
                     placeholder="Tu nombre completo"
                   />
                 </div>
@@ -207,7 +200,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <Input
                     id="phone"
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    onChange={(e) => dispatch({ type: "UPDATE_FORM_DATA", payload: { phone: e.target.value } })}
                     placeholder="+57 300 123 4567"
                   />
                 </div>
@@ -217,7 +210,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                     id="email"
                     type="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => dispatch({ type: "UPDATE_FORM_DATA", payload: { email: e.target.value } })}
                     placeholder="tu@email.com"
                   />
                 </div>
@@ -226,7 +219,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <Textarea
                     id="notes"
                     value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    onChange={(e) => dispatch({ type: "UPDATE_FORM_DATA", payload: { notes: e.target.value } })}
                     placeholder="Alguna solicitud especial o información adicional..."
                     rows={3}
                   />
@@ -234,7 +227,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
               </div>
 
               <div className="flex space-x-2">
-                <Button variant="outline" onClick={() => setStep(2)}>
+                <Button variant="outline" onClick={() => dispatch({ type: "SET_STEP", payload: 2 })}>
                   Atrás
                 </Button>
                 <Button
