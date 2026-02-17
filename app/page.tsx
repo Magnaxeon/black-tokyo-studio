@@ -38,6 +38,23 @@ const reviews = [
   { name: "Sofía López", rating: 5, text: "El salón tiene una decoración hermosa y el servicio es excepcional." },
 ]
 
+const MAX_RATING = 5
+const RATING_ARRAYS = [
+  [],
+  [0],
+  [0, 1],
+  [0, 1, 2],
+  [0, 1, 2, 3],
+  [0, 1, 2, 3, 4],
+] as const
+
+function getRatingArray(rating: number) {
+  if (Number.isInteger(rating) && rating >= 0 && rating <= MAX_RATING) {
+    return RATING_ARRAYS[rating]
+  }
+  return Array.from({ length: rating }, (_, i) => i)
+}
+
 export default function HomePage() {
   const [isBookingOpen, setIsBookingOpen] = useState(false)
   const [isAdminOpen, setIsAdminOpen] = useState(false)
@@ -193,7 +210,7 @@ export default function HomePage() {
                     <div>
                       <CardTitle className="text-sm">{review.name}</CardTitle>
                       <div className="flex">
-                        {[...Array(review.rating)].map((_, i) => (
+                        {getRatingArray(review.rating).map((i) => (
                           <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                         ))}
                       </div>
