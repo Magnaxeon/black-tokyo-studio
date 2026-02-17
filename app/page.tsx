@@ -8,6 +8,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { BookingModal } from "@/components/booking-modal"
 import { AdminPanel } from "@/components/admin-panel"
+import { AdminLoginModal } from "@/components/admin-login-modal"
 import { CherryBlossoms } from "@/components/cherry-blossoms"
 
 const services = [
@@ -41,6 +42,7 @@ const reviews = [
 export default function HomePage() {
   const [isBookingOpen, setIsBookingOpen] = useState(false)
   const [isAdminOpen, setIsAdminOpen] = useState(false)
+  const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
 
   return (
@@ -63,15 +65,7 @@ export default function HomePage() {
           <div className="flex items-center space-x-4">
             {!isLoggedIn ? (
               <button
-                onClick={() => {
-                  const email = prompt("Email de administrador:")
-                  if (email === "marjourieraleman@gmail.com") {
-                    // Cambia por tu email real
-                    setIsLoggedIn(true)
-                  } else if (email) {
-                    alert("Acceso denegado")
-                  }
-                }}
+                onClick={() => setIsAdminLoginOpen(true)}
                 className="text-pink-300 hover:text-pink-500 transition-colors p-2 rounded-full hover:bg-pink-50"
                 title="Admin"
               >
@@ -278,6 +272,11 @@ export default function HomePage() {
 
       <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
       <AdminPanel isOpen={isAdminOpen} onClose={() => setIsAdminOpen(false)} />
+      <AdminLoginModal
+        isOpen={isAdminLoginOpen}
+        onClose={() => setIsAdminLoginOpen(false)}
+        onLogin={() => setIsLoggedIn(true)}
+      />
     </div>
   )
 }
