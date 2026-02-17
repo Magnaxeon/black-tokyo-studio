@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { WorkingHours, updateWorkingHours, validateWorkingHours } from "@/lib/working-hours"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -33,7 +34,7 @@ const upcomingBookings = [
 ]
 
 export function AdminPanel({ isOpen, onClose }: AdminPanelProps) {
-  const [workingHours, setWorkingHours] = useState({
+  const [workingHours, setWorkingHours] = useState<WorkingHours>({
     start: "09:00",
     end: "18:00",
   })
@@ -84,7 +85,9 @@ export function AdminPanel({ isOpen, onClose }: AdminPanelProps) {
                       id="start-time"
                       type="time"
                       value={workingHours.start}
-                      onChange={(e) => setWorkingHours({ ...workingHours, start: e.target.value })}
+                      onChange={(e) =>
+                        setWorkingHours(updateWorkingHours(workingHours, { start: e.target.value }))
+                      }
                     />
                   </div>
                   <div>
@@ -93,10 +96,17 @@ export function AdminPanel({ isOpen, onClose }: AdminPanelProps) {
                       id="end-time"
                       type="time"
                       value={workingHours.end}
-                      onChange={(e) => setWorkingHours({ ...workingHours, end: e.target.value })}
+                      onChange={(e) =>
+                        setWorkingHours(updateWorkingHours(workingHours, { end: e.target.value }))
+                      }
                     />
                   </div>
                 </div>
+                {!validateWorkingHours(workingHours) && (
+                  <p className="text-sm text-red-500">
+                    La hora de inicio debe ser anterior a la hora de cierre.
+                  </p>
+                )}
               </CardContent>
             </Card>
 
